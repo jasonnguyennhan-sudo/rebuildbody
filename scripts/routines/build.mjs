@@ -90,8 +90,18 @@ export function build(opts, root = ROOT) {
   const names = loadNames(path.join(root, 'catalogue'), [...allIds])
 
   // The licensed stills: 180 px, only the ones these pages show, and the notice beside them.
-  for (const id of allIds) fs.copyFileSync(path.join(root, 'catalogue/media/still', id + '.webp'), path.join(out, 'media', id + '.webp'))
-  fs.copyFileSync(path.join(root, 'catalogue/media/NOTICE.md'), path.join(out, 'media/NOTICE.md'))
+  // catalogue/media is optional. This checkout does not ship those files, so the
+  // pages are built without pictures instead of failing the copy.
+  const stillDir = path.join(root, 'catalogue/media/still')
+  const notice = path.join(root, 'catalogue/media/NOTICE.md')
+  let copied = 0
+  if (fs.existsSync(stillDir)) {
+    for (const id of allIds) {
+      fs.copyFileSync(path.join(stillDir, id + '.webp'), path.join(out, 'media', id + '.webp'))
+      copied++
+    }
+    fs.copyFileSync(notice, path.join(out, 'media/NOTICE.md'))
+  }
 
   // Module imports carry the same stamp as the pages' own links, so a new build is never half cached.
   for (const f of assetFiles) {
@@ -126,7 +136,7 @@ ${routines.map(r => `  <url><loc>${esc(ctx.url(r.slug + '/'))}</loc><lastmod>${r
 </urlset>
 `)
   if (opts.lite) fs.writeFileSync(opts.lite, liteJSON(cat))
-  return { routines, out, entries, media: allIds.size }
+  return { routines, out, entries, media: copied }
 }
 const SOURCE_ORDER = { community: 0, opengym: 1, starter: 2 }
 

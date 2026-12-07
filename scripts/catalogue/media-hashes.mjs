@@ -34,6 +34,17 @@ export function catalogueHashes(dir = MEDIA) {
 const render = hashes => JSON.stringify({ v: 1, algo: 'sha256', count: hashes.length, hashes }) + '\n'
 
 if (import.meta.url === `file://${process.argv[1]}`) {
+  // No media in this checkout. --check must not fail, and it must not treat an
+  // empty directory as the new blocklist: rewriting the file would drop every
+  // hash the community library uses to refuse a copy of a licensed picture.
+  if (!fs.existsSync(MEDIA)) {
+    if (process.argv.includes('--check')) {
+      console.log('catalogue/media is absent; skipping the hash check. The committed blocklist is left as-is.')
+      process.exit(0)
+    }
+    console.error('catalogue/media is absent; refusing to rewrite api/library/catalogue-hashes.json')
+    process.exit(1)
+  }
   const hashes = catalogueHashes()
   const text = render(hashes)
   if (process.argv.includes('--check')) {

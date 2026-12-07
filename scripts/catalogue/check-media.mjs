@@ -34,6 +34,15 @@ export function mp4Size(b) {
   return best
 }
 
+// This checkout does not ship the licensed stills and clips. With the directory
+// gone there is nothing to measure, and that is a pass. A directory that is
+// present is still checked: a file over 180 px, a stray file, or a missing
+// NOTICE.md fails the run.
+if (!fs.existsSync(MEDIA)) {
+  console.log('catalogue/media is absent; skipping the 180 px check')
+  process.exit(0)
+}
+
 const problems = []
 let n = 0
 for (const [dir, ext, size] of [['still', '.webp', webpSize], ['clip', '.mp4', mp4Size]]) {
