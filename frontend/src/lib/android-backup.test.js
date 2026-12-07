@@ -1,9 +1,8 @@
-// Android's cloud backup (Auto Backup) skips an app's whole backup once it passes 25 MB. The
-// local copies of the photos and videos of custom exercises (lib/media-store-fs.js, the files
-// directory's opengym-media/) would take the state mirror down with them, so both rule files
-// leave that folder out of the cloud backup — and the manifest has to point at them, or neither
-// applies. A device-to-device transfer keeps it. The pairing (opengym-remote.json, the session
-// token for the server) stays out of both: a backup is no place for a credential.
+// Rebuildbody keeps everything on the phone: the user's health information (pain areas, screening
+// answers) never leaves it, and the privacy policy and the Play data-safety form say so. Android's
+// Auto Backup is therefore off in the manifest, and both rule files exclude every domain from the
+// cloud backup and from a device-to-device transfer, so a build that turns backup back on by
+// mistake still uploads nothing. A user who changes phones moves their data with the export file.
 import { describe, it, expect } from 'vitest'
 import { readFileSync } from 'node:fs'
 
@@ -11,55 +10,30 @@ const read = p => readFileSync(new URL('../../android/app/src/main/' + p, import
 const manifest = read('AndroidManifest.xml')
 const legacy = read('res/xml/backup_rules.xml')
 const modern = read('res/xml/data_extraction_rules.xml')
-const EXCLUDE = /<exclude\s+domain="file"\s+path="opengym-media\/"\s*\/>/
-const TOKEN = /<exclude\s+domain="file"\s+path="opengym-remote\.json"\s*\/>/
+const DOMAINS = ['root', 'file', 'database', 'sharedpref', 'external']
+const excludesAll = xml => DOMAINS.every(d => new RegExp(`<exclude\\s+domain="${d}"\\s+path="\\."\\s*/>`).test(xml))
 
 describe('Android backup rules', () => {
-  it('the manifest names both rule files', () => {
+  it('Auto Backup is off, and the manifest still names both rule files', () => {
+    expect(manifest).toMatch(/android:allowBackup="false"/)
+    expect(manifest).not.toMatch(/android:allowBackup="true"/)
     expect(manifest).toMatch(/android:fullBackupContent="@xml\/backup_rules"/)
     expect(manifest).toMatch(/android:dataExtractionRules="@xml\/data_extraction_rules"/)
-    expect(manifest).toMatch(/android:allowBackup="true"/)
   })
 
-  it('both leave the media folder out of the cloud backup', () => {
+  it('the legacy rules (up to Android 11) exclude every domain', () => {
     expect(legacy).toMatch(/<full-backup-content>[\s\S]*<\/full-backup-content>/)
-    expect(legacy).toMatch(EXCLUDE)
-    const cloud = modern.match(/<cloud-backup>([\s\S]*?)<\/cloud-backup>/)?.[1] || ''
-    expect(cloud).toMatch(EXCLUDE)
-    // An <include> would turn either list into an allowlist and drop everything else.
+    expect(excludesAll(legacy)).toBe(true)
+    // An <include> would turn the list into an allowlist.
     expect(legacy).not.toMatch(/<include/)
-    expect(modern).not.toMatch(/<include/)
-    // Device transfer takes everything but the pairing, the gym reminder's places and the
-    // health file.
+  })
+
+  it('Android 12+ excludes every domain from the cloud backup and from a device transfer', () => {
+    const cloud = modern.match(/<cloud-backup>([\s\S]*?)<\/cloud-backup>/)?.[1] || ''
     const transfer = modern.match(/<device-transfer>([\s\S]*?)<\/device-transfer>/)?.[1] || ''
-    expect(transfer).not.toMatch(EXCLUDE)
-    expect(transfer.match(/<exclude/g)).toHaveLength(3)
-  })
-
-  it('the gym reminder\'s places (#614) never leave the phone: out of every backup and transfer', () => {
-    const GYMS = /<exclude\s+domain="sharedpref"\s+path="opengym_gym_reminder\.xml"\s*\/>/
-    expect(legacy).toMatch(GYMS)
-    expect(modern.match(/<cloud-backup>([\s\S]*?)<\/cloud-backup>/)?.[1]).toMatch(GYMS)
-    expect(modern.match(/<device-transfer>([\s\S]*?)<\/device-transfer>/)?.[1]).toMatch(GYMS)
-    // the file name the native side writes
-    const java = readFileSync(new URL('../../android/app/src/main/java/ch/duartesantos/opengym/GymReminder.java', import.meta.url), 'utf8')
-    expect(java).toMatch(/PREFS = "opengym_gym_reminder"/)
-  })
-
-  it('the pairing token is left out of every backup and transfer', () => {
-    expect(legacy).toMatch(TOKEN)
-    expect(modern.match(/<cloud-backup>([\s\S]*?)<\/cloud-backup>/)?.[1]).toMatch(TOKEN)
-    expect(modern.match(/<device-transfer>([\s\S]*?)<\/device-transfer>/)?.[1]).toMatch(TOKEN)
-  })
-
-  it('what was read from Health Connect stays on this phone: out of every backup and transfer', () => {
-    const HEALTH = /<exclude\s+domain="file"\s+path="opengym-health\.json"\s*\/>/
-    expect(legacy).toMatch(HEALTH)
-    expect(modern.match(/<cloud-backup>([\s\S]*?)<\/cloud-backup>/)?.[1]).toMatch(HEALTH)
-    expect(modern.match(/<device-transfer>([\s\S]*?)<\/device-transfer>/)?.[1]).toMatch(HEALTH)
-    // the file name the page writes
-    const js = readFileSync(new URL('./health-sync.js', import.meta.url), 'utf8')
-    expect(js).toMatch(/HEALTH_FILE = 'opengym-health\.json'/)
+    expect(excludesAll(cloud)).toBe(true)
+    expect(excludesAll(transfer)).toBe(true)
+    expect(modern).not.toMatch(/<include/)
   })
 
   it('no comment carries a double dash, which breaks the Android build (v1.3.6)', () => {
