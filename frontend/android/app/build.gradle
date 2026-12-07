@@ -67,14 +67,14 @@ android {
     // F-Droid signs it with its own key unless its build matches ours (docs/APP_STORES.md).
     // "offline" is openGym Offline: the F-Droid build with the INTERNET permission taken out
     // (src/offline/AndroidManifest.xml), so the phone itself guarantees it never talks to anyone.
-    // Its own applicationId and name, so it sits next to the normal app; the page hides everything
-    // that needs a network (lib/build-caps.js: sync, the Coach, YouTube, webhooks, WebDAV...).
+    // Rebuildbody: this is the build for Google Play, with the same applicationId as the others;
+    // the page hides everything that needs a network (lib/build-caps.js: sync, the Coach, YouTube,
+    // webhooks, WebDAV...), in every build (lib/local-only.ts).
     // Same code as F-Droid otherwise: no Play services, no ML Kit, no Garmin, 180 px animations.
     flavorDimensions = ["channel"]
     productFlavors {
         sideload {
             dimension = "channel"
-            isDefault = true
             buildConfigField "String", "CHANNEL", '"sideload"'
             buildConfigField "boolean", "BACKGROUND_LOCATION", "true"
         }
@@ -89,9 +89,11 @@ android {
             // The gym reminder needs no Play services (the platform's proximity alerts).
             buildConfigField "boolean", "BACKGROUND_LOCATION", "true"
         }
+        // Rebuildbody ships this flavour to Google Play (lib/local-only.ts): the default, and
+        // the same applicationId as the others, cloud.jasonnguyen.rebuildbody.
         offline {
             dimension = "channel"
-            applicationIdSuffix ".offline"
+            isDefault = true
             buildConfigField "String", "CHANNEL", '"offline"'
             buildConfigField "boolean", "BACKGROUND_LOCATION", "true"
         }
