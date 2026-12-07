@@ -1,4 +1,4 @@
-/* The watch relay end to end (docs/ZEPP_OS.md): a signed-in page asks for a code, the Zepp app's
+/* The watch relay end to end: a signed-in page asks for a code, the Zepp app's
    Side Service redeems it for a watch token, and page and watch trade a snapshot and events through
    the profile's mailbox. The watch token opens the mailbox and nothing else, and ends with
    "sign out everywhere" and with the account. Real server.js in a child. */
