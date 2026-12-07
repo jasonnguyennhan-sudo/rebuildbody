@@ -46,6 +46,8 @@ jobs:
       android: ${{ steps.f.outputs.android == 'true' || github.event_name == 'workflow_dispatch' }}
       catalogue: ${{ steps.f.outputs.catalogue == 'true' || github.event_name == 'workflow_dispatch' }}
       routines: ${{ steps.f.outputs.routines == 'true' || github.event_name == 'workflow_dispatch' }}
+      # Licensed exercise stills and clips. Absent in this checkout on purpose.
+      media: ${{ steps.media.outputs.present }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -133,6 +135,15 @@ jobs:
               - 'catalogue/exercises/**'
               - 'api/coach/core/starter-plans.js'
               - 'api/coach/core/routine-library.js'
+      - id: media
+        # still/ or clip/ present means the phone bundle and the 180 px files are here.
+        # A missing directory is the normal case for this repository.
+        run: |
+          if [ -d catalogue/media/still ] || [ -d catalogue/media/clip ]; then
+            echo "present=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "present=false" >> "$GITHUB_OUTPUT"
+          fi
 
   frontend:
     needs: changes
@@ -335,6 +346,9 @@ jobs:
         run: node scripts/catalogue/validate.mjs
       - name: Generated files are up to date
         run: node scripts/catalogue/build.mjs --check
+      # Both scripts pass when catalogue/media is absent: there is nothing to measure,
+      # and the committed hash blocklist is left as-is. A directory that is present
+      # is still checked.
       - name: Media stay within 180 px (licence)
         run: node scripts/catalogue/check-media.mjs
       - name: The community library blocks every catalogue file (licence, by checksum)
@@ -501,9 +515,14 @@ jobs:
   # The Android app compiles, its JVM unit tests pass, and the phone bundle inside it is the
   # mobile flavour (check-mobile-bundle runs inside build:mobile). Debug and unsigned: signing
   # is the release machine's job (scripts/android/build-release.sh).
+  #
+  # build:mobile copies catalogue/media and then requires every still and clip the bundle
+  # names (frontend/scripts/check-mobile-bundle.mjs). This checkout does not ship those
+  # licensed files, so the job is skipped instead of failing. It runs again when
+  # catalogue/media/still or catalogue/media/clip is in the tree.
   android:
     needs: changes
-    if: needs.changes.outputs.android == 'true'
+    if: needs.changes.outputs.android == 'true' && needs.changes.outputs.media == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:

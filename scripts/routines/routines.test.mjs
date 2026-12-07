@@ -107,7 +107,19 @@ test('imageInfo reads jpg, png and webp sizes and nothing else', () => {
   assert.deepEqual(imageInfo(png), { type: 'png', width: 640, height: 480 })
   const jpg = Buffer.from([0xff, 0xd8, 0xff, 0xe0, 0, 4, 0, 0, 0xff, 0xc0, 0, 17, 8, 0x01, 0xe0, 0x02, 0x80, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0])
   assert.deepEqual(imageInfo(jpg), { type: 'jpg', width: 640, height: 480 })
-  const still = fs.readFileSync(path.join(ROOT, 'catalogue/media/still/0025.webp'))   // bytes only, never decoded
+  // The catalogue still, when this checkout has it. Otherwise a VP8X header only:
+  // imageInfo reads the first bytes and never decodes a picture.
+  const stillPath = path.join(ROOT, 'catalogue/media/still/0025.webp')
+  const still = fs.existsSync(stillPath) ? fs.readFileSync(stillPath) : (() => {
+    const b = Buffer.alloc(32)
+    b.write('RIFF', 0)
+    b.writeUInt32LE(24, 4)
+    b.write('WEBP', 8)
+    b.write('VP8X', 12)
+    b.writeUIntLE(179, 24, 3)
+    b.writeUIntLE(179, 27, 3)
+    return b
+  })()
   assert.equal(imageInfo(still).type, 'webp')
   assert.equal(imageInfo(Buffer.from('<svg xmlns="http://www.w3.org/2000/svg"></svg>                ')), null)
 })
@@ -194,8 +206,12 @@ test('the build writes pages, the app index, plan files and only the stills it s
   }
   const media = fs.readdirSync(path.join(out, 'media')).filter(f => f.endsWith('.webp'))
   assert.equal(media.length, r.media)
-  assert.ok(media.length < 400, 'never the whole catalogue')
-  assert.ok(fs.existsSync(path.join(out, 'media/NOTICE.md')))
+  if (fs.existsSync(path.join(ROOT, 'catalogue/media/still'))) {
+    assert.ok(media.length < 400, 'never the whole catalogue')
+    assert.ok(fs.existsSync(path.join(out, 'media/NOTICE.md')))
+  } else {
+    assert.equal(media.length, 0)
+  }
   const page = fs.readFileSync(path.join(out, 'pullup-bar-basics/index.html'), 'utf8')
   assert.match(page, /"@type":"ExercisePlan"/)
   assert.match(page, /<link rel="canonical" href="https:\/\/opengym.ch\/routines\/pullup-bar-basics\/">/)
@@ -636,11 +652,16 @@ test('service: static files, no listings, media only for our pages, CORS on the 
     const idx = await fetch(root + 'index.json')
     assert.equal(idx.headers.get('access-control-allow-origin'), '*')
     assert.equal((await fetch(root + 'media/')).status, 404)
-    assert.equal((await fetch(root + 'media/0652.webp', { headers: { referer: 'https://elsewhere.example/' } })).status, 403)
-    const ok = await fetch(root + 'media/0652.webp', { headers: { referer: 'https://opengym.ch/routines/x/' } })
-    assert.equal(ok.status, 200)
-    assert.match(ok.headers.get('x-robots-tag'), /noimageindex/)
-    await ok.arrayBuffer()
+    const still = path.join(ROOT, 'catalogue/media/still/0652.webp')
+    if (fs.existsSync(still)) {
+      assert.equal((await fetch(root + 'media/0652.webp', { headers: { referer: 'https://elsewhere.example/' } })).status, 403)
+      const ok = await fetch(root + 'media/0652.webp', { headers: { referer: 'https://opengym.ch/routines/x/' } })
+      assert.equal(ok.status, 200)
+      assert.match(ok.headers.get('x-robots-tag'), /noimageindex/)
+      await ok.arrayBuffer()
+    } else {
+      assert.equal((await fetch(root + 'media/0652.webp')).status, 404)
+    }
     assert.equal((await fetch(root + '../package.json')).status, 404)
     assert.equal((await fetch(root + 'pullup-bar-basics', { redirect: 'manual' })).status, 301)
     const page = await fetch(root + 'pullup-bar-basics/')

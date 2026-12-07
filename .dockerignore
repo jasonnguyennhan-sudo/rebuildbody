@@ -1,6 +1,9 @@
 **/node_modules
 frontend/dist
 media
+# catalogue/media is the optional exercise stills directory the web image copies.
+# The line above would hide it wherever `media` matches a nested directory.
+!catalogue/media
 data
 .env
 .git
