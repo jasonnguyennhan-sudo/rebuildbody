@@ -255,7 +255,8 @@ const englishInParens = n => (RTL_LANGS.has(baseLang(lang)) ? `\u2068(${n})\u206
 // the English names ("supino com barra"). Left without the title-casing English gets, those
 // read all lower-case in every list, card and history row. A new pack goes here only when it
 // carries real casing; i18n-core.test.js checks this list against the packs themselves.
-export const CASED_NAME_LANGS = ['de', 'cs']
+// vi (Rebuildbody): the 60 names are written in sentence case, "Squat tay không".
+export const CASED_NAME_LANGS = ['de', 'cs', 'vi']
 // Lower-case packs for languages that never title-case (#1247): "Подъём На Носки И Приседание С
 // Гирей" reads like a bumpy road to a Russian speaker. Their names get a capital first letter
 // only, here in the text rather than with CSS, so the watch, widgets and Apple Health get it too,

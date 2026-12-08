@@ -10,6 +10,9 @@
     "core"
   ],
   "category": "calisthenics",
+  "loadTags": [
+    "wrist-load"
+  ],
   "description": "An easier push-up variation from the knees that builds chest, shoulder and arm strength.",
   "instructions": [
     "Kneel on the floor with your hands slightly wider than shoulder width.",

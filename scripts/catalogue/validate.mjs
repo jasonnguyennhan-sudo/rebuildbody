@@ -33,8 +33,14 @@ export const NEEDS = list('bench, pull-up bar')
 // The app's cards (frontend/src/lib/machine-kinds.js) hold the same list, a test compares them.
 export const MACHINE_EQUIPMENT = list('leverage machine, sled machine, smith machine, assisted')
 export const MACHINE_KINDS = list('leg-press, hack-squat, squat-machine, belt-squat, leg-extension, leg-curl, calf-raise, hip-thrust, hip-abduction, glute-machine, chest-press, pec-deck, shoulder-press, lateral-raise, triceps-machine, lat-pulldown, seated-row, t-bar-row, biceps-curl, back-extension, smith, assisted-pullup, ab-machine, push-sled, cardio, pilates, other, none')
-export const LANGS = list('ar, bn, cs, da, de, es, fa, fr, hi, hu, it, ja, ko, pl, pt, pt-BR, ru, sv, th, tr, uk, zh, zh-TW')
-const KEYS = ['id', 'name', 'bodyPart', 'equipment', 'machineKind', 'target', 'secondaryMuscles', 'category', 'hold', 'assisted', 'track', 'needs', 'description', 'instructions', 'muscleMap', 'femaleVariant', 'maleVariant', 'variantOf', 'textSource']
+// Rebuildbody: the load an exercise puts on a sore spot, for the pain filter (frontend PR D). The
+// definitions and which region excludes which tag are the reviewed sheet "Bộ bài tập và bộ lọc
+// bệnh lý" (round 1, not yet checked by an expert). An exercise that carries "loadTags" is in
+// Rebuildbody's set, an empty list meaning "reviewed, puts load on none of these"; the rest of the
+// catalogue has no "loadTags" and is not offered.
+export const LOAD_TAGS = list('axial-spine, loaded-spinal-flexion, loaded-rotation, spinal-extension-load, loaded-hip-hinge, neck-load, neck-side-bend, overhead, impact, knee-flexion-load, loaded-knee-extension, wrist-load, flexion-stretch, low-load-mobility')
+export const LANGS = list('ar, bn, cs, da, de, es, fa, fr, hi, hu, it, ja, ko, pl, pt, pt-BR, ru, sv, th, tr, uk, vi, zh, zh-TW')
+const KEYS = ['id', 'name', 'bodyPart', 'equipment', 'machineKind', 'target', 'secondaryMuscles', 'category', 'hold', 'assisted', 'track', 'needs', 'loadTags', 'description', 'instructions', 'muscleMap', 'femaleVariant', 'maleVariant', 'variantOf', 'textSource']
 const I18N_KEYS = ['name', 'description', 'instructions']
 
 export function validateCatalogue(dir) {
@@ -72,6 +78,8 @@ export function validateCatalogue(dir) {
     if (e.track != null && e.hold) say(file, '"track" and "hold" do not go together: a hold is logged by time')
     if (e.needs != null && (!Array.isArray(e.needs) || !e.needs.length || e.needs.some(x => !NEEDS.includes(x)) || new Set(e.needs).size !== e.needs.length))
       say(file, `"needs" is a list of: ${NEEDS.join(', ')} (kit the name does not mention), or left out`)
+    if (e.loadTags != null && (!Array.isArray(e.loadTags) || e.loadTags.some(x => !LOAD_TAGS.includes(x)) || new Set(e.loadTags).size !== e.loadTags.length))
+      say(file, `"loadTags" is a list of: ${LOAD_TAGS.join(', ')} (may be empty: in Rebuildbody's set, no load on a sore spot), or left out`)
     if (typeof e.description !== 'string') say(file, '"description" must be text (may be empty)')
     if (!Array.isArray(e.instructions) || e.instructions.some(s => !isText(s))) say(file, '"instructions" must be a list of steps (text)')
     if (e.textSource !== 'exercisedb') {

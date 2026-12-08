@@ -9,6 +9,9 @@
   ],
   "category": "stretching",
   "hold": true,
+  "loadTags": [
+    "low-load-mobility"
+  ],
   "description": "A seated stretch for the piriformis and glute muscles. Helps loosen tight hips.",
   "instructions": [
     "Sit on the ground with your legs extended in front of you.",

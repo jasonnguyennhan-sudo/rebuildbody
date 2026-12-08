@@ -9,6 +9,10 @@
   ],
   "category": "stretching",
   "hold": true,
+  "loadTags": [
+    "low-load-mobility",
+    "flexion-stretch"
+  ],
   "description": "A stretch for the back of the thigh. You reach toward your toes with a long spine and feel the hamstrings lengthen.",
   "instructions": [
     "Stand with your feet shoulder-width apart.",

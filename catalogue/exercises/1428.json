@@ -9,6 +9,9 @@
     "wrists"
   ],
   "category": "mobility",
+  "loadTags": [
+    "low-load-mobility"
+  ],
   "description": "Hold your arms out and move your wrists in slow circles. It warms up the wrist joints and forearm muscles.",
   "instructions": [
     "Extend your arms straight out in front of you.",

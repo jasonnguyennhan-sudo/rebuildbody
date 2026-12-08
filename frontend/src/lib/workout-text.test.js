@@ -149,6 +149,8 @@ describe('workoutText exercise names per language', () => {
       _setLangState(lang, {}, null, pack, false)
       // Packs in a script without case (ar, hi, th, zh...) come out exactly as written.
       const name = pack[w.entries[0].id]
+      // A partial pack without this exercise (Rebuildbody's vi has its 60) shows the English title.
+      if (!name) { expect(nameLine(), lang).toBe('Barbell Bench Press'); continue }
       expect(nameLine(), lang).toBe(expected[lang] ?? (name === name.toLocaleUpperCase() ? name : nameLine()))
     }
     _setLangState('en', {}, null, null)

@@ -48,6 +48,7 @@ const rows = exercises
     if (e.assisted) row.assisted = true
     if (e.track === 'distance') row.ds = 1
     if (e.needs) row.nd = e.needs
+    if (e.loadTags) row.lt = e.loadTags
     if (e.femaleVariant) row.fv = e.femaleVariant
     if (e.maleVariant) row.mv = e.maleVariant
     return row

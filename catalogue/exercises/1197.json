@@ -10,6 +10,9 @@
     "core"
   ],
   "category": "calisthenics",
+  "loadTags": [
+    "knee-flexion-load"
+  ],
   "description": "The basic bodyweight squat. It trains the thighs and glutes and teaches solid lower body mechanics.",
   "instructions": [
     "Stand with your feet about shoulder width apart and toes slightly out.",
