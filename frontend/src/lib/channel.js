@@ -12,6 +12,7 @@
 // plugin existed is a sideloaded one: the Play build never shipped without it.
 import { MOBILE } from './mobile.js'
 import { setOfflineBuild } from './build-caps.js'
+import { LOCAL_ONLY } from './local-only.ts'
 
 const NATIVE = new Set(['play', 'fdroid', 'offline'])
 
@@ -47,6 +48,8 @@ export async function gymReminderBuilt() {
 
 // The in-app updater is for the sideloaded APK only.
 export async function selfUpdates() {
+  // Rebuildbody (lib/local-only.ts): Google Play installs the updates, the app never looks.
+  if (LOCAL_ONLY) return false
   return (await getChannel()) === 'sideload'
 }
 
@@ -60,10 +63,13 @@ export async function nativeScanner() {
 }
 
 /** Asks the shell once which build this is and sets lib/build-caps.js from it. main.jsx waits
- *  for it (briefly) before the first render, so no screen ever shows a sync button first. */
+ *  for it (briefly) before the first render, so no screen ever shows a sync button first.
+ *  Rebuildbody (lib/local-only.ts) is offline in every build, the browser included, and says so
+ *  before the first await, so even a shell that never answers renders without a sync button. */
 export async function initBuildCaps() {
-  if (!MOBILE) return false
-  const offline = (await getChannel()) === 'offline'
+  if (LOCAL_ONLY) setOfflineBuild(true)
+  if (!MOBILE) return LOCAL_ONLY
+  const offline = LOCAL_ONLY || (await getChannel()) === 'offline'
   setOfflineBuild(offline)
   return offline
 }
