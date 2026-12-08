@@ -86,4 +86,41 @@ describe('Rebuildbody is local-only', () => {
     const strings = readFileSync(new URL('src/offline/res/values/strings.xml', app), 'utf8')
     expect(strings).toContain('<string name="app_name">Rebuildbody</string>')
   })
+
+  it('hides Health, the gym check-in, the watches, the gym reminder and voice recording', async () => {
+    h.answer = { channel: 'offline' }
+    const { initBuildCaps, gymReminderBuilt } = await import('./channel.js')
+    const { isOn, moduleBuilt } = await import('./modules.js')
+    const { LOCAL_ONLY_OFF_MODULES } = await import('./local-only.ts')
+    await initBuildCaps()
+    expect(LOCAL_ONLY_OFF_MODULES).toEqual(['health', 'checkin', 'watch'])
+    for (const id of [...LOCAL_ONLY_OFF_MODULES, 'coach', 'integrations', 'community']) {
+      expect(isOn({ modules: { [id]: true }, checkIn: true }, id)).toBe(false)
+      expect(moduleBuilt(id)).toBe(false)
+    }
+    // Training stays: body weight, effort, plates, motivation
+    for (const id of ['body', 'effort', 'plates', 'motivation']) expect(isOn({}, id)).toBe(true)
+    expect(await gymReminderBuilt()).toBe(false)
+    const voice = readFileSync(new URL('../components/VoiceSettings.jsx', import.meta.url), 'utf8')
+    expect(voice).toMatch(/!LOCAL_ONLY && canRecord\(\)/)
+  })
+
+  it('the offline manifest removes every sensitive permission and the openGym links', () => {
+    const app = new URL('../../android/app/src/', import.meta.url)
+    const main = readFileSync(new URL('main/AndroidManifest.xml', app), 'utf8')
+    const offline = readFileSync(new URL('offline/AndroidManifest.xml', app), 'utf8')
+    const SENSITIVE = /health\.|LOCATION|CAMERA|RECORD_AUDIO|MODIFY_AUDIO_SETTINGS|\.NFC$|BIOMETRIC|INTERNET|NETWORK_STATE/
+    const asked = [...main.matchAll(/<uses-permission android:name="([^"]+)"/g)].map(m => m[1]).filter(p => SENSITIVE.test(p))
+    expect(asked.length).toBeGreaterThan(20)
+    for (const p of asked) expect(offline).toContain(`<uses-permission android:name="${p}" tools:node="remove" />`)
+    // What a workout needs stays: notifications, the rest timer, vibration, exact alarms.
+    for (const p of ['POST_NOTIFICATIONS', 'VIBRATE', 'SCHEDULE_EXACT_ALARM', 'FOREGROUND_SERVICE_SPECIAL_USE']) {
+      expect(offline).not.toContain(`android.permission.${p}"`)
+    }
+    // No opengym.ch link or NFC sticker opens the app; the launcher alias is untouched.
+    expect(offline).toMatch(/<activity android:name="\.MainActivity">\s*<intent-filter tools:node="removeAll" \/>/)
+    for (const name of ['ViewPermissionUsageActivity', 'HealthPermissionsRationaleActivity', '.GymReminderReceiver', '.GymScanService', '.GymReminderBootReceiver']) {
+      expect(offline).toMatch(new RegExp(`android:name="${name.replace('.', '\\.')}" tools:node="remove"`))
+    }
+  })
 })

@@ -10,3 +10,10 @@
 // nothing is collected, so nobody can switch it off from inside the app. Read once at start by
 // lib/channel.js initBuildCaps.
 export const LOCAL_ONLY: boolean = true
+
+// What the phone itself could do but Rebuildbody leaves out, so the app asks for no sensitive
+// permission (Google Play's Data safety form, Decree 13/2023 on health data): Health Connect and
+// Apple Health, the gym check-in (camera scanner, NFC stickers) and the watches. Off and out of
+// Settings, Modules (lib/modules.js), on top of the network modules lib/build-caps.js turns off.
+// The Android manifest of the offline flavour removes the matching permissions.
+export const LOCAL_ONLY_OFF_MODULES: readonly string[] = ['health', 'checkin', 'watch']

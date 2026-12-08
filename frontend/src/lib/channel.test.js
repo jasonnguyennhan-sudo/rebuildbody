@@ -44,7 +44,8 @@ describe('install channel', () => {
     expect(await getChannel()).toBe('fdroid')
     expect(await selfUpdates()).toBe(false)
     expect(await nativeScanner()).toBe(false)
-    expect(await gymReminderBuilt()).toBe(true)
+    // Rebuildbody asks for no location (lib/local-only.ts): no gym reminder in any build.
+    expect(await gymReminderBuilt()).toBe(false)
   })
 
   it('openGym Offline is updated by nobody, scans like F-Droid and sets the offline flag', async () => {
@@ -81,9 +82,9 @@ describe('install channel', () => {
     expect(await selfUpdates()).toBe(false)
   })
 
-  it('the gym reminder is there unless the build left background location out', async () => {
+  it('Rebuildbody has no gym reminder in any build (lib/local-only.ts)', async () => {
     let m = await import('./channel.js')
-    expect(await m.gymReminderBuilt()).toBe(true)
+    expect(await m.gymReminderBuilt()).toBe(false)
     vi.resetModules()
     h.answer = { channel: 'play', backgroundLocation: false }
     m = await import('./channel.js')
@@ -92,7 +93,7 @@ describe('install channel', () => {
     vi.resetModules()
     h.fail = true
     m = await import('./channel.js')
-    expect(await m.gymReminderBuilt()).toBe(true)
+    expect(await m.gymReminderBuilt()).toBe(false)
   })
 
   it('the Play flavour says "play" and leaves the updater out', async () => {
