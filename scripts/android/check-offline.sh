@@ -47,6 +47,12 @@ if [ -n "$apk" ] && [ -f "$apk" ]; then
       echo "$apk: asks for $p"; fail=1
     fi
   done
+  # Rebuildbody (frontend/src/lib/local-only.ts): no sensitive permission either. Location, Health
+  # Connect, camera, microphone, NFC, biometric, Bluetooth, contacts, storage.
+  sensitive=$(grep -oE "'android\.permission\.(health\.[A-Z_]+|[A-Z_]*LOCATION[A-Z_]*|CAMERA|RECORD_AUDIO|NFC|USE_BIOMETRIC|USE_FINGERPRINT|BLUETOOTH[A-Z_]*|READ_CONTACTS|READ_EXTERNAL_STORAGE|WRITE_EXTERNAL_STORAGE|READ_MEDIA_[A-Z_]+|ACTIVITY_RECOGNITION|BODY_SENSORS[A-Z_]*)'" <<<"$perms" || true)
+  if [ -n "$sensitive" ]; then
+    echo "$apk: asks for a sensitive permission:"; printf '%s\n' "$sensitive"; fail=1
+  fi
   manifest=$("$aapt2" dump xmltree --file AndroidManifest.xml "$apk")
   if grep -qE 'com\.google\.(android\.gms|mlkit|firebase)' <<<"$manifest"; then
     echo "$apk: the manifest names Google Play services"; fail=1
@@ -54,10 +60,11 @@ if [ -n "$apk" ] && [ -f "$apk" ]; then
   if grep -qE 'com\.garmin\.android\.connectiq' <<<"$manifest"; then
     echo "$apk: the manifest names Garmin's Connect IQ SDK"; fail=1
   fi
-  if ! grep -q 'ch.duartesantos.opengym.offline' <<<"$manifest"; then
-    echo "$apk: not the openGym Offline package (ch.duartesantos.opengym.offline)"; fail=1
+  # Rebuildbody's offline flavour keeps the app id (no ".offline"); a debug build adds ".test".
+  if ! grep -qE '"cloud\.jasonnguyen\.rebuildbody(\.test)?"' <<<"$manifest"; then
+    echo "$apk: not the Rebuildbody package (cloud.jasonnguyen.rebuildbody)"; fail=1
   fi
-  [ "$fail" = 0 ] && echo "$apk: no INTERNET, no network state, no installer, no Play services, no Garmin"
+  [ "$fail" = 0 ] && echo "$apk: no INTERNET, no network state, no installer, no sensitive permission, no Play services, no Garmin"
 elif [ -n "${CHECK_OFFLINE_SKIP_GRADLE:-}" ]; then
   echo "no APK to check"; exit 2
 fi
