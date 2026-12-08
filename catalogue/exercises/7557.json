@@ -11,6 +11,9 @@
   ],
   "category": "isometric",
   "hold": true,
+  "loadTags": [
+    "knee-flexion-load"
+  ],
   "description": "Wall sit with feet close together to focus on the quads.",
   "instructions": [
     "Lean your back on a wall with feet close together.",

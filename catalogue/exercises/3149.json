@@ -10,6 +10,9 @@
     "trapezius"
   ],
   "category": "mobility",
+  "loadTags": [
+    "low-load-mobility"
+  ],
   "description": "Drawing your chin straight back to line up your head over your shoulders. It's a simple neck posture exercise.",
   "instructions": [
     "Sit or stand tall with your eyes level.",

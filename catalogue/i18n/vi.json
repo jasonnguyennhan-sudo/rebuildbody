@@ -1,0 +1,242 @@
+{
+ "0145": {
+  "name": "Nâng hông (glute bridge)",
+  "description": "Nằm ngửa co gối, đẩy hông lên đến khi thân và đùi thẳng hàng."
+ },
+ "0198": {
+  "name": "Kéo xà xuống (lat pulldown)",
+  "description": "Ngồi dưới máy, kéo thanh từ trên đầu xuống ngang cằm."
+ },
+ "0274": {
+  "name": "Gập bụng",
+  "description": "Nằm ngửa co gối, cuộn vai khỏi sàn bằng lực bụng."
+ },
+ "0276": {
+  "name": "Dead bug",
+  "description": "Nằm ngửa, duỗi tay chân đối bên luân phiên, giữ lưng dưới áp sàn."
+ },
+ "0294": {
+  "name": "Cuốn tạ tay trước",
+  "description": "Giữ khuỷu sát thân, cuốn tạ lên rồi hạ chậm."
+ },
+ "0313": {
+  "name": "Cuốn tạ búa",
+  "description": "Như cuốn tạ nhưng lòng bàn tay hướng vào nhau."
+ },
+ "0334": {
+  "name": "Dang tay tạ đơn",
+  "description": "Đứng thẳng, nâng tạ sang ngang đến ngang vai rồi hạ chậm."
+ },
+ "0405": {
+  "name": "Đẩy vai ngồi với tạ đơn",
+  "description": "Ngồi thẳng, đẩy hai tạ từ ngang vai lên qua đầu."
+ },
+ "0431": {
+  "name": "Bước lên bục với tạ đơn",
+  "description": "Bước một chân lên bục, đẩy người lên rồi bước xuống."
+ },
+ "0463": {
+  "name": "Plank cẳng tay",
+  "description": "Tì cẳng tay và mũi chân, giữ thân thẳng, không võng lưng."
+ },
+ "0493": {
+  "name": "Hít đất tay trên ghế",
+  "description": "Hít đất với tay đặt trên mép bàn hoặc ghế, nhẹ hơn hít đất thường."
+ },
+ "0577": {
+  "name": "Đẩy ngực máy",
+  "description": "Ngồi tựa lưng, đẩy tay cầm ra trước rồi thu về."
+ },
+ "0585": {
+  "name": "Đá đùi máy",
+  "description": "Ngồi trên máy, duỗi thẳng gối nâng đệm lên rồi hạ chậm."
+ },
+ "0586": {
+  "name": "Cuốn đùi sau máy nằm",
+  "description": "Nằm sấp, cuốn gót về phía mông rồi hạ chậm."
+ },
+ "0612": {
+  "name": "Chùng chân (lunge)",
+  "description": "Bước dài về trước, hạ gối sau gần sàn rồi đẩy về vị trí đứng."
+ },
+ "0630": {
+  "name": "Leo núi (mountain climber)",
+  "description": "Ở tư thế chống đẩy, kéo luân phiên từng gối về phía ngực."
+ },
+ "0662": {
+  "name": "Hít đất",
+  "description": "Hạ ngực xuống gần sàn rồi đẩy lên, giữ thân thẳng như tấm ván."
+ },
+ "0687": {
+  "name": "Xoay người (Russian twist)",
+  "description": "Ngồi ngả người, xoay thân sang hai bên."
+ },
+ "0715": {
+  "name": "Plank nghiêng",
+  "description": "Nằm nghiêng tì một cẳng tay, nâng hông lên thành một đường thẳng."
+ },
+ "0781": {
+  "name": "Chùng chân tại chỗ (split squat)",
+  "description": "Đứng tách chân trước sau, hạ người thẳng xuống rồi đứng lên."
+ },
+ "0945": {
+  "name": "Tư thế em bé",
+  "description": "Quỳ ngồi lên gót, gập người về trước, duỗi tay trên sàn."
+ },
+ "0979": {
+  "name": "Pallof press (chống xoay)",
+  "description": "Đứng ngang với điểm neo dây, đẩy tay thẳng ra trước và giữ thân không xoay."
+ },
+ "1053": {
+  "name": "Giãn cơ gập hông quỳ một gối",
+  "description": "Quỳ một gối, đẩy hông về trước đến khi căng ở trước hông."
+ },
+ "1160": {
+  "name": "Burpee",
+  "description": "Ngồi xuống, bật chân ra sau thành plank, thu về rồi bật nhảy."
+ },
+ "1182": {
+  "name": "Hít đất quỳ gối",
+  "description": "Hít đất với hai gối chạm sàn, giữ thân thẳng từ đầu đến gối."
+ },
+ "1197": {
+  "name": "Squat tay không",
+  "description": "Ngồi xuống như ngồi ghế rồi đứng lên, giữ lưng thẳng và gối hướng theo mũi chân."
+ },
+ "1236": {
+  "name": "Kéo tạ một tay có tì",
+  "description": "Một tay tì lên ghế, tay kia kéo tạ về hông."
+ },
+ "1241": {
+  "name": "Bird dog",
+  "description": "Quỳ bốn điểm, duỗi tay và chân đối bên, giữ hông không xoay."
+ },
+ "1350": {
+  "name": "Kéo cáp ngồi (máy)",
+  "description": "Ngồi tì ngực vào đệm, kéo tay cầm về bụng."
+ },
+ "1403": {
+  "name": "Giãn cổ nghiêng",
+  "description": "Nghiêng đầu về một bên đến khi căng nhẹ ở cổ, giữ rồi đổi bên."
+ },
+ "1428": {
+  "name": "Xoay cổ tay",
+  "description": "Xoay tròn cổ tay chậm theo hai chiều."
+ },
+ "1459": {
+  "name": "Romanian deadlift với tạ đơn",
+  "description": "Gập hông đẩy mông ra sau, hạ tạ dọc chân, giữ lưng thẳng."
+ },
+ "1503": {
+  "name": "Kéo dây dang tay",
+  "description": "Cầm dây trước ngực, kéo dang hai tay ra đến khi dây chạm ngực."
+ },
+ "1511": {
+  "name": "Giãn đùi sau",
+  "description": "Duỗi một chân, gập người từ hông đến khi căng nhẹ sau đùi."
+ },
+ "1760": {
+  "name": "Squat ôm tạ (goblet squat)",
+  "description": "Ôm một quả tạ trước ngực và squat, giữ ngực mở."
+ },
+ "2151": {
+  "name": "Xoay ngoài vai với dây",
+  "description": "Giữ khuỷu sát thân, xoay cẳng tay ra ngoài kéo căng dây."
+ },
+ "2154": {
+  "name": "Nâng hông với dây",
+  "description": "Như nâng hông, thêm dây quanh gối và giữ gối mở."
+ },
+ "2192": {
+  "name": "Máy elliptical",
+  "description": "Đạp máy elliptical với nhịp đều, ít va chạm cho gối."
+ },
+ "2259": {
+  "name": "Đi bộ trên máy chạy",
+  "description": "Đi bộ nhanh trên máy, có thể tăng độ dốc."
+ },
+ "2267": {
+  "name": "Đạp đùi máy ngồi",
+  "description": "Đặt chân lên bàn đạp, đẩy ra rồi thu về có kiểm soát."
+ },
+ "2567": {
+  "name": "Giãn cơ hình lê khi ngồi",
+  "description": "Ngồi ghế, gác cổ chân lên gối bên kia và gập người nhẹ về trước."
+ },
+ "2917": {
+  "name": "Xách tạ đi bộ (farmer's carry)",
+  "description": "Xách hai tạ nặng hai bên, đi bộ thẳng người."
+ },
+ "2941": {
+  "name": "Trượt cẳng tay trên tường",
+  "description": "Áp cẳng tay lên tường và trượt lên xuống chậm."
+ },
+ "2982": {
+  "name": "Đẩy tạ nằm sàn",
+  "description": "Nằm ngửa trên sàn, luân phiên đẩy từng tạ lên."
+ },
+ "3018": {
+  "name": "Kiễng gót",
+  "description": "Đứng thẳng, nhón gót lên cao rồi hạ chậm."
+ },
+ "3094": {
+  "name": "Bật nhảy dang tay chân",
+  "description": "Bật nhảy dang chân, đồng thời đưa tay lên qua đầu."
+ },
+ "3149": {
+  "name": "Thu cằm",
+  "description": "Kéo cằm thẳng ra sau như tạo cằm đôi, giữ vài giây rồi thả."
+ },
+ "3436": {
+  "name": "Superman",
+  "description": "Nằm sấp, nâng tay và chân khỏi sàn cùng lúc rồi hạ xuống."
+ },
+ "3561": {
+  "name": "Nâng hông bước chân",
+  "description": "Giữ hông ở vị trí nâng và lần lượt nhấc từng chân lên."
+ },
+ "3780": {
+  "name": "Đẩy ngực với dây",
+  "description": "Móc dây sau lưng hoặc vào điểm cố định, đẩy hai tay ra trước."
+ },
+ "3896": {
+  "name": "Kéo dây ngồi",
+  "description": "Ngồi duỗi chân, móc dây vào bàn chân và kéo về bụng."
+ },
+ "4343": {
+  "name": "Duỗi tay sau qua đầu với tạ đơn",
+  "description": "Cầm tạ qua đầu, hạ ra sau gáy rồi duỗi thẳng tay."
+ },
+ "4420": {
+  "name": "Đi bộ tại chỗ",
+  "description": "Đi bộ tại chỗ, nâng gối vừa phải và đánh tay."
+ },
+ "4580": {
+  "name": "Mèo – bò (cat cow)",
+  "description": "Quỳ bốn điểm, luân phiên cong và võng lưng nhẹ theo nhịp thở."
+ },
+ "5039": {
+  "name": "Burpee không bật nhảy",
+  "description": "Như burpee nhưng bước chân thay vì bật nhảy, êm cho căn hộ."
+ },
+ "5607": {
+  "name": "Kéo dây về mặt (face pull)",
+  "description": "Neo dây ngang mặt, kéo về phía trán, mở khuỷu sang hai bên."
+ },
+ "6607": {
+  "name": "Bước ngang với dây",
+  "description": "Đeo dây quanh gối hoặc cổ chân, hơi khuỵu gối và bước ngang."
+ },
+ "7553": {
+  "name": "Giãn ngực ở khung cửa",
+  "description": "Đặt cẳng tay lên khung cửa, bước nhẹ về trước để giãn ngực."
+ },
+ "7557": {
+  "name": "Ngồi dựa tường",
+  "description": "Lưng tựa tường, hạ người như ngồi ghế và giữ nguyên tư thế."
+ },
+ "8052": {
+  "name": "Xoay ngực khi quỳ",
+  "description": "Quỳ bốn điểm, một tay sau đầu, xoay ngực mở về phía tay đó."
+ }
+}

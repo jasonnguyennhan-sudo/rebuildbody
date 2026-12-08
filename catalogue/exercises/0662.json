@@ -10,6 +10,9 @@
     "core"
   ],
   "category": "calisthenics",
+  "loadTags": [
+    "wrist-load"
+  ],
   "description": "The classic push-up from a high plank. Works the chest, shoulders, triceps and core in one move.",
   "instructions": [
     "Start in a high plank position with your hands slightly wider than shoulder-width apart and your feet together.",

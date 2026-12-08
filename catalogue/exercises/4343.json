@@ -9,6 +9,9 @@
     "core"
   ],
   "category": "strength",
+  "loadTags": [
+    "overhead"
+  ],
   "description": "A single-arm overhead extension with a dumbbell. It isolates the triceps and builds arm strength.",
   "instructions": [
     "Hold a dumbbell in one hand and press it overhead.",

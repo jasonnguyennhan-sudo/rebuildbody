@@ -60,6 +60,10 @@ Open `exercises/<id>.json` (the browse pages link straight to it) and press the 
   name doesn't say so: a dumbbell fly lies on a bench, an inverted row hangs under a bar. A name
   with "bench", "incline", "pull-up" or "chin-up" already counts, so leave it out there. An
   equipment profile without that kit hides the exercise.
+- **loadTags** (Rebuildbody): the load the exercise puts on a sore spot, for the pain filter.
+  Only the words in `LOAD_TAGS` in [`scripts/catalogue/validate.mjs`](../scripts/catalogue/validate.mjs).
+  An exercise that has the field is in Rebuildbody's set; an empty list means it was reviewed and
+  loads none of them. Round 1 of the sheet, not yet checked by an expert: change a tag there first.
 - **machineKind**: required when the equipment is a machine (leverage machine, sled machine, smith
   machine, assisted), and only then. It names the machine you need, so an equipment profile can say
   "leg press yes, leg extension no": `leg-press` covers the lever and the 45° sled ones alike, a
