@@ -11,8 +11,9 @@
 // Android says which build it is (ChannelPlugin.java, the build flavour). An APK from before the
 // plugin existed is a sideloaded one: the Play build never shipped without it.
 import { MOBILE } from './mobile.js'
-import { setOfflineBuild } from './build-caps.js'
-import { LOCAL_ONLY } from './local-only.ts'
+import { setOfflineBuild, OFFLINE_OFF_MODULES } from './build-caps.js'
+import { setUnavailableModules } from './modules.js'
+import { LOCAL_ONLY, LOCAL_ONLY_OFF_MODULES } from './local-only.ts'
 
 const NATIVE = new Set(['play', 'fdroid', 'offline'])
 
@@ -43,6 +44,8 @@ export async function getChannel() {
 
 /** Whether this phone build can offer the gym reminder (it needs background location). */
 export async function gymReminderBuilt() {
+  // Rebuildbody (lib/local-only.ts) asks for no location at all.
+  if (LOCAL_ONLY) return false
   return (await channelInfo()).gymReminder
 }
 
@@ -67,7 +70,10 @@ export async function nativeScanner() {
  *  Rebuildbody (lib/local-only.ts) is offline in every build, the browser included, and says so
  *  before the first await, so even a shell that never answers renders without a sync button. */
 export async function initBuildCaps() {
-  if (LOCAL_ONLY) setOfflineBuild(true)
+  if (LOCAL_ONLY) {
+    setOfflineBuild(true)
+    setUnavailableModules([...OFFLINE_OFF_MODULES, ...LOCAL_ONLY_OFF_MODULES])
+  }
   if (!MOBILE) return LOCAL_ONLY
   const offline = LOCAL_ONLY || (await getChannel()) === 'offline'
   setOfflineBuild(offline)
