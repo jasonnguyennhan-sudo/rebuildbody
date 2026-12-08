@@ -11,6 +11,7 @@
 
 import { logRequest } from './net-log.js'
 import { MOBILE } from './mobile.js'
+import { networkBuilt } from './build-caps.js'
 import { APK_VARIANTS, APK_VARIANT } from './apk-variant.js'
 
 // Which repository's releases update this build: openGym's own, unless the build names another —
@@ -60,6 +61,8 @@ export function compareSemver(a, b) {
 let cached = null
 export function resetUpdateCheck() { cached = null }
 export async function checkForUpdate() {
+  // No network in this build (lib/build-caps.js, Rebuildbody's lib/local-only.ts): GitHub is never asked.
+  if (!networkBuilt()) return { hasUpdate: false, latestVersion: __APP_VERSION__, apkUrl: null, hashUrl: null }
   if (!cached) cached = fetchLatest().catch(e => { cached = null; throw e })
   return cached
 }
