@@ -94,9 +94,12 @@ affinity: {}
 
 api:
   image:
-    repository: ghcr.io/duartesantos8/opengym-api
-    pullPolicy: IfNotPresent
-    tag: 1.4.5               # keep in step with web.image.tag
+    # No published image. Build locally (docker compose build) and load the result
+    # into the cluster. pullPolicy Never: nothing is pulled from a registry.
+    # Change repository and tag if the image you loaded has another name.
+    repository: rebuildbody-api
+    pullPolicy: Never
+    tag: local               # keep in step with web.image.tag
   service:
     port: 3000
   resources:
@@ -174,9 +177,10 @@ api:
 
 web:
   image:
-    repository: ghcr.io/duartesantos8/opengym-web
-    pullPolicy: IfNotPresent
-    tag: 1.4.5
+    # Same rule as api.image: a local image name, never pulled.
+    repository: rebuildbody-web
+    pullPolicy: Never
+    tag: local
   service:
     # The port nginx listens on inside the pod: NGINX_PORT and the container's `web` port, which
     # the Service and the probes follow by name. Not the image's default 80: the image runs as
